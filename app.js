@@ -86,7 +86,10 @@ const ING_SVG = {
   water: '<path d="M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z" fill="#a9c3cf"/><path d="M9 14a3 3 0 0 0 2 3" stroke="#f6f0e4"/>',
   wine: '<path d="M7 3h10c0 5-1.5 8-5 8s-5-3-5-8zM12 11v8M8.5 21h7" /><path d="M7.4 6.5h9.2c-.3 3-1.6 4.5-4.6 4.5s-4.3-1.5-4.6-4.5z" fill="#8a3a4a"/>',
   peppercorn: '<circle cx="8" cy="14" r="3" fill="#4f4a42"/><circle cx="15" cy="15" r="3" fill="#4f4a42"/><circle cx="12" cy="9" r="3" fill="#4f4a42"/>',
-  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z" fill="#d8cdb7"/><path d="M14 11l5-7" />'
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z" fill="#d8cdb7"/><path d="M14 11l5-7" />',
+  pot: '<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#8a9a96"/><path d="M2 10h20M8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/>',
+  snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="#5f8796"/><path d="M10 4.5l2 2 2-2M10 19.5l2-2 2 2M4.5 10l2.7-.6-.7-2.7M19.5 14l-2.7.6.7 2.7M4.5 14l2.7.6-.7 2.7M19.5 10l-2.7-.6.7-2.7" stroke="#5f8796"/>',
+  blender: '<path d="M10 3h4v9h-4z" fill="#c3ccc5"/><path d="M9 12h6l-1 3h-4z" fill="#8a9a96"/><path d="M12 15v4M9 21h6M10 6h4"/>'
 };
 const ING_RULES = [
   [/\b(pomodor|passat|conserv|pelat)/, 'tomato'], [/\bcarot/, 'carrot'], [/\bsedan/, 'celery'],
@@ -103,6 +106,17 @@ const ING_RULES = [
   [/\bacqua/, 'water'], [/\bvino/, 'wine'], [/\bpepe\b/, 'peppercorn']
 ];
 function ingKind(nome) { const n = ' ' + norm(nome) + ' '; for (const [re, k] of ING_RULES) if (re.test(n)) return k; return 'bowl'; }
+const STEP_RULES = [[/\b(raffredd|frigo|riposa)/, 'snow'], [/\b(frull|minipimer|maiones|emulsion)/, 'blender'], [/\b(unisc|mescol|impast|amalgam|condisc|tutto)/, 'bowl']];
+function stepKind(r, i) {
+  const t = ' ' + norm(r.passaggi[i].titolo || '') + ' ';
+  let best = null, at = Infinity;
+  for (const [re, k] of ING_RULES.concat(STEP_RULES)) { const p = t.search(re); if (p >= 0 && p < at) { at = p; best = k; } }
+  if (best) return best;
+  const l = stepIngs(r, i, 1); return l.length ? ingKind(l[0].nome) : 'pot';
+}
+function kindIcon(kind, size) {
+  return `<span class="ing-ic" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size * 0.82)}" height="${Math.round(size * 0.82)}" fill="none" stroke="#1c1b1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ING_SVG[kind] || ING_SVG.pot}</svg></span>`;
+}
 function ingIcon(nome, size) {
   size = size || 26;
   return `<span class="ing-ic" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size * 0.82)}" height="${Math.round(size * 0.82)}" fill="none" stroke="#1c1b1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ING_SVG[ingKind(nome)]}</svg></span>`;
@@ -386,7 +400,7 @@ function vRecipe() {
     <section style="display:flex;flex-direction:column;gap:10px"><h3 class="h2">Procedimento</h3>
       ${r.passaggi.map((s, i) => `<div class="step"><span class="num">${i + 1}</span>
         <div class="card" style="flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:6px;border-radius:6px">
-          <div class="row" style="align-items:baseline"><span class="anton" style="flex:1;font-size:17px">${esc(s.titolo)}</span><b class="small" style="white-space:nowrap">${fmt(s.durata)}</b></div>
+          <div class="row" style="gap:8px">${kindIcon(stepKind(r, i), 28)}<span class="anton" style="flex:1;font-size:17px;min-width:0">${esc(s.titolo)}</span><b class="small" style="white-space:nowrap">${fmt(s.durata)}</b></div>
           ${s.descrizione ? `<p style="margin:0;font-size:14px;line-height:1.45">${esc(s.descrizione)}</p>` : ''}
           <span class="tag" style="align-self:flex-start;padding:3px 9px;font-size:12px">${esc(stepWhen(r, i, t))}</span></div></div>`).join('')}
     </section>
