@@ -266,3 +266,13 @@ mark{background:linear-gradient(180deg,#e6c491,var(--oak))}
 /* il PDF resta pulito */
 .page,.page *{box-shadow:none}
 @media print{html,body{background-image:none}}
+
+/* ===== Texture: piastrelle sulla testata salvia, puntinato leggero sul fondo carta ===== */
+:root{
+  --tiles:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M0 .5H16M.5 0V16' stroke='%23ffffff' stroke-opacity='.3'/><path d='M0 15.5H16M15.5 0V16' stroke='%23364441' stroke-opacity='.10'/></svg>");
+  --dots:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='1' fill='%238a6f45' fill-opacity='.13'/><circle cx='0' cy='0' r='.8' fill='%23ffffff' fill-opacity='.6'/><circle cx='22' cy='22' r='.8' fill='%23ffffff' fill-opacity='.6'/></svg>");
+}
+.hdr{background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 55%,rgba(30,40,38,.08)),var(--tiles),var(--grain-soft)}
+.home-top{background-image:radial-gradient(70% 55% at 50% 62%,rgba(255,250,232,.6),rgba(255,250,232,0) 70%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%,rgba(30,40,38,.10)),var(--tiles),var(--grain-soft)}
+.wrap{background-image:radial-gradient(120% 60% at 50% 0%,rgba(255,250,238,.85),rgba(255,250,238,0) 60%),var(--dots),var(--grain)}
+.sheet{background-image:radial-gradient(100% 40% at 50% 0%,rgba(255,250,238,.9),rgba(255,250,238,0)),var(--dots),var(--grain)}
