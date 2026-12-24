@@ -55,6 +55,59 @@ const SVG = {
   search: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1b1a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>'
 };
 
+/* Icone ingredienti (disegnate a mano, tratto inchiostro + colori della cucina) */
+const ING_SVG = {
+  tomato: '<circle cx="12" cy="13.5" r="7.5" fill="#c9603f"/><path d="M8.5 13.5a3.5 3.5 0 0 1 2-3" stroke="#f6d3c2"/><path d="M12 6V3.5M9 7l3 1.5L15 7" stroke="#4f6e43"/>',
+  carrot: '<path d="M16 8 5.4 18.6a1 1 0 0 0 1.4 1.4L18 9.5z" fill="#df8a3e"/><path d="M9 14.5l1.5 1.5M11.5 12l1.2 1.2" stroke="#9a5222"/><path d="M16.5 7.5l3-3M17.8 9.2l3.7-.7M15 6.4l.6-3.6" stroke="#4f6e43"/>',
+  celery: '<path d="M8 21V10c0-2 1-4 2.5-5.5M12 21V8M16 21V10c0-2-1-4-2.5-5.5" stroke="#5f7f4f"/><path d="M7 21h10" /><circle cx="10" cy="4.5" r="1.6" fill="#8fae6f"/><circle cx="12" cy="6" r="1.6" fill="#8fae6f"/><circle cx="14" cy="4.5" r="1.6" fill="#8fae6f"/>',
+  cauli: '<path d="M5 15c2 4 12 4 14 0" fill="#7f9e66"/><circle cx="9" cy="10" r="3" fill="#f3ead8"/><circle cx="15" cy="10" r="3" fill="#f3ead8"/><circle cx="12" cy="7.5" r="3" fill="#f3ead8"/><circle cx="12" cy="12.5" r="3" fill="#f3ead8"/>',
+  onion: '<path d="M12 4c4 4 6.5 7 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 4z" fill="#e6c08f"/><path d="M12 7c-2 3-2.5 7-1 13M12 7c2 3 2.5 7 1 13" stroke="#a9824f"/><path d="M10 21h4" />',
+  garlic: '<path d="M12 4c1 2 5 4 5 9a5 5 0 0 1-10 0c0-5 4-7 5-9z" fill="#f3ead8"/><path d="M12 8v12M9.5 10c-1 3-1 6 .5 9M14.5 10c1 3 1 6-.5 9" stroke="#a9824f"/>',
+  pepper: '<path d="M7 10c0-2 2-3 5-3s5 1 5 3c0 5-1 10-5 11-4-1-5-6-5-11z" fill="#c9603f"/><path d="M12 7V4.5c1 0 2-.5 2.5-1.5" stroke="#4f6e43"/><path d="M12 9v11" stroke="#9e4329"/>',
+  egg: '<path d="M12 3.5c3.5 0 6 5 6 9.5a6 6 0 0 1-12 0c0-4.5 2.5-9.5 6-9.5z" fill="#fbf6ec"/><circle cx="12" cy="14" r="2.6" fill="#e9b949" stroke="none"/>',
+  can: '<ellipse cx="12" cy="9" rx="8" ry="3" fill="#cfd6d1"/><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9" fill="#9fb1ab"/><path d="M8.5 14.5c1.5-1.4 4.5-1.4 6 0-1.5 1.4-4.5 1.4-6 0zM14.5 14.5l1.5-1v2z" stroke="#f6f0e4" fill="none"/>',
+  salt: '<path d="M8 10a4 4 0 0 1 8 0v9a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19z" fill="#f6f0e4"/><path d="M8 11h8" /><circle cx="10.5" cy="7.5" r=".6" fill="#1c1b1a"/><circle cx="13.5" cy="7.5" r=".6" fill="#1c1b1a"/><circle cx="12" cy="6" r=".6" fill="#1c1b1a"/>',
+  sugar: '<path d="M4 12l6-2 6 2-6 2z" fill="#fbf6ec"/><path d="M4 12v5l6 2 6-2v-5M10 14v5" fill="#efe6d4"/><path d="M12 6l4-1.5L20 6l-4 1.5z" fill="#fbf6ec"/><path d="M20 6v4l-4 1.5" />',
+  vinegar: '<path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3z" fill="#e8c47a"/><path d="M8 13h8" stroke="#a9824f"/><path d="M10 3h4" stroke-width="2.4"/>',
+  oil: '<path d="M10 3h3v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z" fill="#c9b458"/><path d="M19 10c1.2 1.6 1.8 2.6 1.8 3.5a1.8 1.8 0 0 1-3.6 0c0-.9.6-1.9 1.8-3.5z" fill="#c9b458"/><path d="M7 14h8" stroke="#8a7a2a"/>',
+  leaf: '<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z" fill="#7f9e66"/><path d="M5 19 15 9" stroke="#4f6e43"/>',
+  potato: '<path d="M5 12c0-4 4-6.5 8-6.5s6 2.5 6 6-3 7-8 7S5 16 5 12z" fill="#d9b27c"/><circle cx="10" cy="10" r=".7" fill="#1c1b1a"/><circle cx="14.5" cy="12.5" r=".7" fill="#1c1b1a"/><circle cx="10.5" cy="14.5" r=".7" fill="#1c1b1a"/>',
+  peas: '<path d="M3.5 13c3-5 13-7 17-5-2 5-12 8-17 5z" fill="#8fae6f"/><circle cx="8.5" cy="12" r="1.6" fill="#b9d18f"/><circle cx="12" cy="11" r="1.6" fill="#b9d18f"/><circle cx="15.5" cy="10" r="1.6" fill="#b9d18f"/>',
+  lemon: '<path d="M4 12c0-4 4-7 8-7s8 3 8 7-4 7-8 7-8-3-8-7z" fill="#f0cf55"/><path d="M4 12H2.8M20 12h1.2" /><path d="M8 10a4 4 0 0 1 3-2" stroke="#fbe9a6"/>',
+  mustard: '<path d="M7 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#e3b33a"/><path d="M8 5h8v4H8z" fill="#3b4a47"/><path d="M12 5V2.5" /><path d="M7 13h10" stroke="#9a7516"/>',
+  milk: '<path d="M8 8l2-4h4l2 4v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="#f6f0e4"/><path d="M8 8h8" /><path d="M8 12h8v5H8z" fill="#9fb1ab" stroke="none"/>',
+  butter: '<path d="M4 11l9-4 7 3v6l-9 4-7-3z" fill="#f2d98a"/><path d="M4 11l7 3 9-4M11 14v6" />',
+  flour: '<path d="M7 7c0-1 1-3 5-3s5 2 5 3l1.5 12a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z" fill="#f6f0e4"/><path d="M9.5 12c1.5-1.5 3.5-1.5 5 0M12 12v4" stroke="#a9824f"/>',
+  cheese: '<path d="M3 16l9-9 9 5v6H3z" fill="#f0cf55"/><path d="M3 16h18" /><circle cx="8" cy="17.5" r="1" fill="#c9a53a" stroke="none"/><circle cx="14" cy="13.5" r="1.2" fill="#c9a53a" stroke="none"/><circle cx="17" cy="17.5" r=".9" fill="#c9a53a" stroke="none"/>',
+  meat: '<path d="M14 4c3.5 0 6 2.5 6 6 0 4-4 6-7 6l-3 3a2 2 0 1 1-3-1 2 2 0 1 1-1-3l3-3c0-3 1.5-8 5-8z" fill="#c9603f"/><path d="M14 8c1.5 0 2.5 1 2.5 2.5" stroke="#f6d3c2"/>',
+  fish: '<path d="M3 12c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="#9fb1ab"/><circle cx="7" cy="11.3" r=".8" fill="#1c1b1a" stroke="none"/>',
+  grain: '<path d="M12 21V8" /><path d="M12 9c-2-1-3-3-3-5 2 1 3 3 3 5zM12 9c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3-3-3-5 2 1 3 3 3 5zM12 13c2-1 3-3 3-5-2 1-3 3-3 5zM12 17c-2-1-3-3-3-5 2 1 3 3 3 5zM12 17c2-1 3-3 3-5-2 1-3 3-3 5z" fill="#e3c25a"/>',
+  bread: '<path d="M4 12c0-3 3.5-5 8-5s8 2 8 5c0 1-1 1.5-1.5 1.5V18a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-4.5C5 13.5 4 13 4 12z" fill="#d9a35f"/><path d="M9 10l1 2M12 9.5l1 2M15 10l1 2" stroke="#8a5a2a"/>',
+  water: '<path d="M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z" fill="#a9c3cf"/><path d="M9 14a3 3 0 0 0 2 3" stroke="#f6f0e4"/>',
+  wine: '<path d="M7 3h10c0 5-1.5 8-5 8s-5-3-5-8zM12 11v8M8.5 21h7" /><path d="M7.4 6.5h9.2c-.3 3-1.6 4.5-4.6 4.5s-4.3-1.5-4.6-4.5z" fill="#8a3a4a"/>',
+  peppercorn: '<circle cx="8" cy="14" r="3" fill="#4f4a42"/><circle cx="15" cy="15" r="3" fill="#4f4a42"/><circle cx="12" cy="9" r="3" fill="#4f4a42"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z" fill="#d8cdb7"/><path d="M14 11l5-7" />'
+};
+const ING_RULES = [
+  [/\b(pomodor|passat|conserv|pelat)/, 'tomato'], [/\bcarot/, 'carrot'], [/\bsedan/, 'celery'],
+  [/\b(cavolfior|broccol|cavol)/, 'cauli'], [/\baglio/, 'garlic'], [/\b(cipoll|scalogn|porr)/, 'onion'],
+  [/\bpeperon/, 'pepper'], [/\b(uov|tuorl|album)/, 'egg'], [/\btonn/, 'can'], [/\bsale\b/, 'salt'],
+  [/\bzuccher/, 'sugar'], [/\bacet/, 'vinegar'], [/\boli/, 'oil'],
+  [/\b(allor|basilic|prezzemol|rosmarin|salvia|menta|timo|origan|erb|foglie|spinac|insalat|lattug)/, 'leaf'],
+  [/\bpatat/, 'potato'], [/\b(pisell|fagiol|ceci|lenticch|legum)/, 'peas'], [/\b(limon|lime|arancia|agrum)/, 'lemon'],
+  [/\bsenap/, 'mustard'], [/\b(latte|panna|yogurt|besciamell)/, 'milk'], [/\bburr/, 'butter'], [/\b(farin|lievit|amid|fecol)/, 'flour'],
+  [/\b(formagg|parmigian|grana|mozzarell|pecorin|ricott|stracchin|gorgonzol)/, 'cheese'],
+  [/\b(carne|manzo|maiale|vitell|salsicc|macinat|pollo|tacchin|prosciutt|pancett|guancial|speck|agnell)/, 'meat'],
+  [/\b(pesce|merluzz|salmon|gamber|acciug|alic|cozz|vongol|calamar|baccala)/, 'fish'],
+  [/\b(pasta|spaghett|riso|penne|lasagn|tagliatell|gnocch|orz|farro|couscous)/, 'grain'], [/\b(pane|pangrattat|crostin|grissin)/, 'bread'],
+  [/\bacqua/, 'water'], [/\bvino/, 'wine'], [/\bpepe\b/, 'peppercorn']
+];
+function ingKind(nome) { const n = ' ' + norm(nome) + ' '; for (const [re, k] of ING_RULES) if (re.test(n)) return k; return 'bowl'; }
+function ingIcon(nome, size) {
+  size = size || 26;
+  return `<span class="ing-ic" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size * 0.82)}" height="${Math.round(size * 0.82)}" fill="none" stroke="#1c1b1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ING_SVG[ingKind(nome)]}</svg></span>`;
+}
+
 /* ---------------- dati (Google Sheet via Apps Script) ---------------- */
 const api = {
   async get(params) {
@@ -79,7 +132,8 @@ const S = { route: '', top: null, list: null, q: '', sort: 'voti', r: null, err:
 const A = {};          // azioni: data-a="nome"
 function render() {
   const html = view();
-  $app.innerHTML = html;
+  $app.innerHTML = html + cookBar();
+  document.body.classList.toggle('has-cb', !!document.getElementById('cookbar'));
   if (S.afterRender) { const f = S.afterRender; S.afterRender = null; f(); }
 }
 document.addEventListener('click', (e) => {
@@ -110,7 +164,6 @@ const errorBox = (t) => `<p class="err" role="alert">${esc(t)}</p>`;
 
 /* ---------------- router ---------------- */
 function route() {
-  stopCook();
   if (MODE === 'public') {
     const id = new URLSearchParams(location.search).get('id');
     return openRecipe(id);
@@ -238,6 +291,7 @@ A.sort = (d) => { S.sort = d.v; A.search(); };
 
 /* ================= SEGUI LA RICETTA ================= */
 async function openRecipe(id) {
+  const keep = S.r && S.r.id === id ? S.v : null;
   S.route = 'ricetta'; S.r = null; S.err = '';
   render();
   if (!id) { S.err = 'Ricetta non trovata.'; return render(); }
@@ -246,6 +300,7 @@ async function openRecipe(id) {
     S.r = r;
     S.v = { adults: r.adulti || 1, kids: r.bambini || 0, factor: null, editIdx: -1, editVal: '', note: '', have: {}, myVote: Number(store.get('zio-voto-' + id, 0)), hover: 0, share: false, copied: false };
     if (!r.adulti && !r.bambini) S.v.adults = 1;
+    if (keep) Object.assign(S.v, { adults: keep.adults, kids: keep.kids, factor: keep.factor, note: keep.note, have: keep.have });
     document.title = r.nome + ' · Le ricette di Zio Ste';
   } catch (e) { S.err = e.message === 'Ricetta non trovata' ? 'Questa ricetta non esiste più.' : 'Non riesco a leggere la ricetta: controlla la connessione.'; }
   render();
@@ -304,7 +359,7 @@ function vRecipe() {
         <button class="chip${v.have[x.key] ? ' on' : ''}" style="min-height:40px;min-width:96px;border-width:2px;${v.have[x.key] ? 'background:#3b4a47' : ''}" data-a="have" data-k="${esc(x.key)}" aria-pressed="${!!v.have[x.key]}">✓ Ce l'ho</button></div>`).join('')}</div>
       <p class="small" style="margin:0;font-weight:600;color:${have === tools.length ? '#3b4a47' : '#4f4a42'}" role="status">${have === tools.length ? 'Tutto pronto, si può cominciare!' : "Spunta gli strumenti che hai già: " + have + ' di ' + tools.length + '.'}</p></section>` : ''}
 
-    ${MODE === 'owner' ? `<a class="btn primary" href="#/cucina/${encodeURIComponent(r.id)}" style="min-height:60px;font-size:20px">${SVG.pot()} Inizia a cucinare</a>` : ''}
+    ${MODE === 'owner' ? `<button class="btn primary" data-a="goCook" style="min-height:60px;font-size:20px">${SVG.pot()} ${cookActive(r.id) ? 'Torna alla modalità cucina' : 'Inizia a cucinare'}</button>` : ''}
 
     <section style="display:flex;flex-direction:column;gap:10px"><h3 class="h2">Per quante persone</h3>
       <div class="card people">${[['adults', 'Adulti', 'Porzione intera', SVG.adult], ['kids', 'Bambini', '¾ di porzione', SVG.child]].map(([k, l, s, ic]) => {
@@ -320,7 +375,7 @@ function vRecipe() {
     </section>
 
     <section style="display:flex;flex-direction:column;gap:10px"><h3 class="h2">Ingredienti</h3>
-      <div class="card ings">${sc.ings.map((ig, i) => `<div class="ing"><span class="dot"></span><span style="flex:1;font-weight:600;font-size:15px">${esc(ig.nome)}</span>
+      <div class="card ings">${sc.ings.map((ig, i) => `<div class="ing">${ingIcon(ig.nome, 30)}<span style="flex:1;font-weight:600;font-size:15px">${esc(ig.nome)}</span>
         ${v.editIdx === i ? `<input id="editq" class="fld" inputmode="decimal" aria-label="Quantità di ${esc(ig.nome)}" value="${esc(v.editVal)}" style="width:80px;text-align:right;padding:8px 10px"><span class="small" style="font-weight:600;max-width:64px">${esc(unitLabel(2, ig.unit))}</span>
           <button class="icon-btn green" data-a="editOk" aria-label="Conferma quantità">${SVG.check()}</button>`
         : `<span style="font-size:15px;font-weight:700;white-space:nowrap;color:${ig.editable ? '#1c1b1a' : '#8b7f6a'}">${esc(ig.amount)}</span>
@@ -365,6 +420,12 @@ function vShare() {
   </div></div>`;
 }
 A.noop = () => {};
+A.goCook = () => {
+  const r = S.r, v = S.v, sc = scaled(), f = sc.portions / basePortions(r);
+  store.set('zio-cook-' + r.id, JSON.stringify({ f, a: v.adults, k: v.kids }));
+  if (C && C.r.id === r.id) { C.factor = f; C.ppl = serves(v.adults, v.kids); }
+  location.hash = '#/cucina/' + encodeURIComponent(r.id);
+};
 A.have = (d) => { S.v.have[d.k] = !S.v.have[d.k]; render(); };
 A.ppl = (d) => { const v = S.v; v[d.k] = Math.max(0, Math.min(30, v[d.k] + Number(d.d))); v.factor = null; v.note = ''; v.editIdx = -1; render(); };
 A.reset = () => Object.assign(S.v, { adults: S.r.adulti, kids: S.r.bambini, factor: null, note: '', editIdx: -1 }) && render();
@@ -401,7 +462,7 @@ A.pdf = () => {
   const blocks = [];
   if (r.ricordo) blocks.push(`<p style="font-style:italic;font-size:12pt;line-height:1.5;color:#4f4a42;border-left:1.4mm solid #d4a96f;padding-left:5mm">“${esc(r.ricordo)}”</p>`);
   if (tools.length) blocks.push(`<div style="display:flex;align-items:center;gap:4mm;flex-wrap:wrap;background:#f4efe4;border-radius:3mm;padding:3mm 5mm"><span style="font:400 13pt Anton,Impact,sans-serif;text-transform:uppercase">Ti servirà</span>${tools.map((x) => `<span style="display:inline-flex;align-items:center;gap:2mm;font-size:11pt;font-weight:600"><img src="${x.icon}" style="width:7mm;height:7mm" alt="">${esc(x.label)}</span>`).join('')}</div>`);
-  blocks.push(`<div><h3>Ingredienti</h3><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin-top:2mm">${sc.ings.map((ig) => `<div style="display:flex;gap:3mm;font-size:11.5pt;border-bottom:.4mm dashed #c9bfae;padding:2.2mm 0"><span style="flex:1">${esc(ig.nome)}</span><b>${esc(ig.amount)}</b></div>`).join('')}</div></div>`);
+  blocks.push(`<div><h3>Ingredienti</h3><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin-top:2mm">${sc.ings.map((ig) => `<div style="display:flex;align-items:center;gap:3mm;font-size:11.5pt;border-bottom:.4mm dashed #c9bfae;padding:1.6mm 0">${ingIcon(ig.nome, 26)}<span style="flex:1">${esc(ig.nome)}</span><b>${esc(ig.amount)}</b></div>`).join('')}</div></div>`);
   r.passaggi.forEach((s, i) => blocks.push(`${i === 0 ? '<h3 style="margin-bottom:3mm">Procedimento</h3>' : ''}<div style="display:flex;gap:5mm"><span style="width:11mm;height:11mm;border-radius:50%;background:#1c1b1a;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font:400 13pt Anton,Impact,sans-serif">${i + 1}</span>
     <div style="flex:1"><div style="display:flex;gap:3mm;align-items:baseline"><span style="flex:1;font:400 13pt Anton,Impact,sans-serif;text-transform:uppercase">${esc(s.titolo)}</span><b style="font-size:11pt">${fmt(s.durata)}</b></div>
     ${s.descrizione ? `<p style="font-size:11.5pt;line-height:1.5;margin-top:1mm">${esc(s.descrizione)}</p>` : ''}<p style="font-size:9.5pt;color:#4f4a42;margin-top:1mm">${esc(stepWhen(r, i, t))}</p></div></div>`));
@@ -439,7 +500,7 @@ const fld = (id, label, model, ph, extra = '') => `<div class="field"><label cla
 const area = (id, label, model, ph, rows) => `<div class="field"><label class="lbl" for="${id}">${label}</label><textarea id="${id}" class="fld lined" rows="${rows}" data-m="${model}" placeholder="${ph}">${esc(S.w[model.split('.')[1]])}</textarea></div>`;
 function wScreen(w, t) {
   const h2 = (s) => `<h2 class="h2" style="font-size:24px">${s}</h2>`;
-  const ingList = w.ings.length ? `<div class="card ings">${w.ings.map((ig, i) => `<div class="ing"><span class="dot"></span><span style="flex:1;font-weight:600">${esc(ig.nome)}</span><span class="muted">${esc(amount(ig.quantita, ig.unita))}</span><button class="icon-btn plain" data-a="wDelIng" data-i="${i}" aria-label="Rimuovi ${esc(ig.nome)}">${SVG.x('#8b7f6a')}</button></div>`).join('')}</div>` : '';
+  const ingList = w.ings.length ? `<div class="card ings">${w.ings.map((ig, i) => `<div class="ing">${ingIcon(ig.nome, 28)}<span style="flex:1;font-weight:600">${esc(ig.nome)}</span><span class="muted">${esc(amount(ig.quantita, ig.unita))}</span><button class="icon-btn plain" data-a="wDelIng" data-i="${i}" aria-label="Rimuovi ${esc(ig.nome)}">${SVG.x('#8b7f6a')}</button></div>`).join('')}</div>` : '';
   const stepList = w.steps.length ? w.steps.map((s, i) => `<div class="card" style="border-left:7px solid #a4532e;border-radius:6px;padding:10px 12px"><div class="row" style="align-items:baseline"><span class="anton" style="flex:1;font-size:17px">${i + 1}. ${esc(s.title)}</span><b class="small">${fmt(s.dur)}</b></div>
     <span class="small muted">${i === 0 ? 'Si parte da qui' : !s.rel ? 'In attesa di indicare quando farlo' : s.rel === 'durante' ? 'Durante il passaggio ' + i + ', dopo ' + s.offset + ' min' : 'In seguito al passaggio ' + i}</span></div>`).join('') : '';
   switch (w.screen) {
@@ -479,6 +540,7 @@ function wScreen(w, t) {
       ${w.justSaved ? `<p class="notice">Salvato: ${esc(w.justSaved)}. Ora il passaggio successivo.</p>` : ''}
       ${fld('w-st', 'Titolo del passaggio', 'w.stTitle', 'Es. Metti a cuocere il sugo')}
       ${fld('w-sd', 'Durata (minuti)', 'w.stDur', 'Es. 30', 'inputmode="numeric"')}
+      <p class="small muted" style="margin:-6px 0 0;line-height:1.4">È il tempo del timer in modalità cucina: quanto dura questa azione o cottura prima di passare al passaggio successivo. Ricordalo anche nella descrizione, per esempio "cuoci per 8 minuti, quelli del timer".</p>
       ${area('w-sx', 'Descrizione', 'w.stDesc', 'Cosa fare, come capire quando è pronto…', 4)}
       <button class="btn primary" data-a="wSaveStep">Salva passaggio ${w.steps.length + 1}</button>
       ${w.steps.length ? `<button class="btn secondary" data-a="wGo" data-s="tips" style="font-size:15px;min-height:46px">Non ci sono altri passaggi</button>` : ''}`;
@@ -500,7 +562,7 @@ function wScreen(w, t) {
       <span class="pill ink">${SVG.clock()} Tempo totale ${fmt(t.total)}</span><div class="small" style="font-weight:600;color:#3b4a47;margin-top:6px">Per ${serves(w.adults, w.kids)}</div></div>
       ${w.memory ? `<p style="margin:0;font-style:italic;font-size:14px;color:#4f4a42;border-left:3px solid #d4a96f;padding-left:10px">“${esc(w.memory)}”</p>` : ''}
       ${w.equip.length + w.custom.length ? `<div><h3 class="anton" style="margin:0 0 6px;font-size:17px">Ti servirà</h3><div class="row" style="flex-wrap:wrap;gap:6px">${w.equip.map((id) => `<span class="tag"><img src="${icon(id)}" alt="">${EQUIP[id]}</span>`).concat(w.custom.map((n) => `<span class="tag"><img src="${icon('')}" alt="">${esc(n)}</span>`)).join('')}</div></div>` : ''}
-      <div><h3 class="anton" style="margin:0 0 6px;font-size:17px">Ingredienti</h3>${w.ings.map((ig) => `<div class="row small" style="border-bottom:1px dashed #d8cdb7;padding:4px 0"><span style="flex:1">${esc(ig.nome)}</span><b>${esc(amount(ig.quantita, ig.unita))}</b></div>`).join('')}</div>
+      <div><h3 class="anton" style="margin:0 0 6px;font-size:17px">Ingredienti</h3>${w.ings.map((ig) => `<div class="row small" style="border-bottom:1px dashed #d8cdb7;padding:4px 0;gap:8px">${ingIcon(ig.nome, 24)}<span style="flex:1">${esc(ig.nome)}</span><b>${esc(amount(ig.quantita, ig.unita))}</b></div>`).join('')}</div>
       <div><h3 class="anton" style="margin:0 0 6px;font-size:17px">Linea del tempo</h3>${w.steps.map((s, i) => `<div style="margin-bottom:6px"><span class="small" style="font-weight:600">${i + 1}. ${esc(s.title)} · dal min ${t.out[i].start} al ${t.out[i].end}</span>
         <div class="bar"><span style="left:${(t.out[i].start / (t.total || 1) * 100).toFixed(2)}%;width:${Math.max(2, (t.out[i].end - t.out[i].start) / (t.total || 1) * 100).toFixed(2)}%;background:${['#a4532e', '#3b4a47', '#d4a96f', '#8b7f6a'][i % 4]}"></span></div></div>`).join('')}</div>
       ${w.tipsMake ? `<div><h3 class="anton" style="margin:0 0 4px;font-size:17px">Consigli</h3><p style="margin:0;font-size:14px;white-space:pre-line">${esc(w.tipsMake)}</p></div>` : ''}
@@ -560,10 +622,37 @@ A.wSave = async () => {
 };
 
 /* ================= MODALITÀ CUCINA ================= */
+const STOP = ['di', 'del', 'della', 'dello', 'con', 'extravergine', 'pelate', 'pelati', 'surgelati', 'surgelate', 'intero', 'fresco', 'fresca'];
+function ingStem(nome) {
+  const w = norm(nome).replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter((x) => x.length >= 3 && !STOP.includes(x))[0] || '';
+  return w.length > 4 ? w.slice(0, -1) : w.replace(/[aeiou]$/, '');
+}
+function stepIngs(r, i, f) {
+  const s = r.passaggi[i], words = norm(s.titolo + ' ' + (s.descrizione || '')).split(/[^a-z]+/);
+  return r.ingredienti.filter((ig) => {
+    const st = ingStem(ig.nome); if (!st) return false;
+    return words.some((w) => st.length >= 4 ? w.startsWith(st) : (w === st || (w.length === st.length + 1 && w.startsWith(st) && /[aeiou]$/.test(w))));
+  }).map((ig) => {
+    if (!isNum(ig.quantita)) return { nome: ig.nome, amount: ig.quantita };
+    const q = roundQty(num(ig.quantita) * f, ig.unita);
+    return { nome: ig.nome, amount: pretty(q) + (ig.unita ? ' ' + unitLabel(q, ig.unita) : '') };
+  });
+}
+function ingTags(i, small) {
+  const l = stepIngs(C.r, i, C.factor);
+  if (!l.length) return '';
+  return `<div style="display:flex;flex-direction:column;gap:5px"><span class="small muted" style="font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:10.5px">Ingredienti di questo passaggio</span>
+    <div class="row" style="flex-wrap:wrap;gap:6px">${l.map((x) => `<span class="tag" style="padding:2px 10px 2px 3px;font-size:${small ? 12 : 13}px;font-weight:500">${ingIcon(x.nome, small ? 22 : 26)}<b>${esc(x.amount)}</b>&nbsp;${esc(x.nome)}</span>`).join('')}</div></div>`;
+}
 let C = null;
+const cookActive = (id) => !!(C && C.started && C.r.id === id && !C.run.every(over));
 async function openCook(id) {
+  if (C && C.r.id === id) { S.route = 'cucina'; S.err = ''; C.sig = ''; return render(); }
+  if (C && C.started && !C.run.every(over) && !confirm('Stai già cucinando "' + C.r.nome + '". Vuoi chiudere quei timer e iniziare questa ricetta?')) { location.hash = '#/cucina/' + encodeURIComponent(C.r.id); return; }
+  stopCook();
   S.route = 'cucina'; C = null; S.err = ''; render();
-  try { const r = await api.get({ azione: 'ricetta', id }); C = { r, started: false, fast: false, clock: 0, focus: null, focusKey: '', mode: 'steps',
+  let saved = null; try { saved = JSON.parse(store.get('zio-cook-' + id, 'null')); } catch (e) {}
+  try { const r = await api.get({ azione: 'ricetta', id }); C = { r, factor: saved && saved.f > 0 ? saved.f : 1, ppl: saved ? serves(saved.a, saved.k) : serves(r.adulti, r.bambini), open: [], started: false, fast: false, clock: 0, focus: null, focusKey: '', mode: 'steps',
     run: r.passaggi.map(() => ({ status: 'idle', el: 0, extra: 0, alerted: false, muted: false })), last: Date.now(), beep: {}, sig: '' }; }
   catch (e) { S.err = 'Non riesco a leggere la ricetta.'; }
   render();
@@ -582,10 +671,12 @@ function cookModel() {
   let up = null;
   for (let i = 1; i < st.length; i++) if (run[i].status === 'idle' && !ready(i) && st[i].quando === 'durante' && run[i - 1].status === 'running') { up = i; break; }
   const running = run.filter((r) => r.status === 'running').length;
-  const lvl = running >= 4 ? 2 : running === 3 ? 1 : 0;
+  const open = C.open.filter((i) => !active.includes(i) && run[i].status === 'idle');
+  const windows = (focus != null ? 1 : 0) + minis.length + open.length;
+  const lvl = windows >= 4 ? 2 : windows === 3 ? 1 : 0;
   const finished = C.started && run.every(over);
-  const sig = [C.started, finished, key, focus, minis.join('.'), up, lvl, C.mode, C.fast, run.map((r, i) => r.status + (r.status === 'running' && rem(i) < 0 ? 'O' : '') + (r.muted ? 'M' : '')).join('|')].join(';');
-  return { st, run, active, key, focus, rem, minis, up, running, lvl, finished, sig };
+  const sig = [C.started, finished, key, focus, minis.join('.'), open.join('.'), up, lvl, C.mode, C.fast, run.map((r, i) => r.status + (r.status === 'running' && rem(i) < 0 ? 'O' : '') + (r.muted ? 'M' : '')).join('|')].join(';');
+  return { st, run, active, key, focus, rem, minis, open, windows, up, running, lvl, finished, sig };
 }
 const DENS = [
   { pad: '16px 16px 18px', gap: 12, title: 27, ring: 210, time: 52, sub: 12.5, desc: 17, btn: 62, clamp: '' },
@@ -620,7 +711,8 @@ function vCook() {
       <p style="margin:0">Ci hai messo <b>${mm(C.clock)}</b> (previsti ${fmt(t.total)}).</p>
       <a class="btn primary" href="#/ricetta/${encodeURIComponent(r.id)}">Dai il tuo voto in Stefanini</a></div>`;
   } else {
-    if (M.lvl) body += `<p role="status" class="row" style="margin:0;background:#1c1b1a;color:#f6f0e4;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;gap:8px">${M.running} timer insieme: ho compattato la schermata per farli stare tutti</p>`;
+    body += `<a class="btn secondary" href="#/ricetta/${encodeURIComponent(r.id)}" style="min-height:46px;font-size:15px">Vedi la ricetta completa · i timer continuano</a>`;
+    if (M.lvl) body += `<p role="status" class="row" style="margin:0;background:#1c1b1a;color:#f6f0e4;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;gap:8px">${M.windows} riquadri aperti: li ho rimpiccioliti per farli stare tutti</p>`;
     if (M.minis.length) body += `<div style="display:flex;flex-direction:column;gap:6px"><span class="small muted" style="font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:11.5px">Intanto va avanti · ${M.minis.length}</span>
       <div class="minis${M.minis.length >= 2 ? ' two' : ''}">${M.minis.map((i) => { const re = M.rem(i), o = re < 0; return `<div class="mini${o ? ' over' : ''}">
         <button class="go" data-a="cFocus" data-i="${i}" aria-label="Apri il passaggio ${i + 1}"><span class="tm" data-mt="${i}">${o ? '+' + mm(-re) : mm(re)}</span>
@@ -641,21 +733,40 @@ function vCook() {
             <span style="font-size:${d.sub}px;font-weight:600;color:#4f4a42;text-align:center">${ru.status === 'running' ? (o ? 'oltre il tempo consigliato' : 'tempo rimasto') : 'durata prevista'}</span></div></div>
         ${o ? `<div role="alert" class="row" style="background:#b3261e;color:#fff;border-radius:8px;padding:8px 8px 8px 12px"><span style="flex:1;font-size:14px;font-weight:600">Tempo consigliato superato</span>${ru.muted ? '' : '<button class="chip" style="background:#fff;color:#b3261e;border:0;min-height:40px" data-a="cMute">Silenzia</button>'}</div>` : ''}
         ${s.descrizione ? `<p style="margin:0;line-height:1.45;font-size:${d.desc}px;${d.clamp}">${esc(s.descrizione)}</p>` : ''}
+        ${ingTags(i, M.lvl > 0)}
         ${ru.status === 'idle' ? `<div class="row"><button class="btn primary" data-a="cStart" style="flex:1;min-height:58px;font-size:19px">▶ Avvia il timer</button><button class="btn secondary" data-a="cSkip" style="width:auto;min-height:58px;font-size:15px">Salta</button></div>`
         : `<div style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px"><button class="btn secondary" data-a="cMore" style="font-size:15px;flex-direction:column;gap:0;line-height:1.1;min-height:${d.btn}px" aria-label="Mi serve più tempo: aggiungi 5 minuti">+5 min<span style="font:600 10.5px Inter,sans-serif;text-transform:none;letter-spacing:0">più tempo</span></button>
           <button class="btn primary" data-a="cDone" data-i="${i}" style="font-size:19px;min-height:${d.btn}px">${SVG.check('#f6f0e4', 20)} Fatto</button><button class="btn secondary" data-a="cSkip" style="font-size:15px;min-height:${d.btn}px">Salta</button></div>`}
       </div>`;
     }
+    M.open.forEach((i) => {
+      const s = M.st[i];
+      body += `<div class="card" style="border-radius:12px;border-style:dashed;background:#fbf8f1;padding:${d.pad};display:flex;flex-direction:column;gap:${d.gap}px">
+        <div class="row"><span class="kicker" style="flex:1;font-size:12px;color:#3b4a47">Più avanti · passaggio ${i + 1} di ${M.st.length}</span>
+          <button class="icon-btn" style="border-width:1.5px" data-a="cPeek" data-i="${i}" aria-label="Chiudi l'anteprima del passaggio ${i + 1}">${SVG.x()}</button></div>
+        <div class="row" style="align-items:baseline"><h3 class="anton" style="margin:0;flex:1;font-size:${Math.max(17, d.title - 4)}px;line-height:1.1">${esc(s.titolo)}</h3><span class="pill ink" style="padding:3px 9px;font-size:12px">${SVG.clock('#d4a96f', 13)} ${fmt(s.durata)}</span></div>
+        <span class="small muted" style="font-weight:600">${esc(stepWhen(C.r, i, timing(C.r.passaggi)))}</span>
+        ${s.descrizione ? `<p style="margin:0;line-height:1.45;font-size:${Math.max(14, d.desc - 1)}px;${M.lvl ? 'display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;' : ''}">${esc(s.descrizione)}</p>` : ''}
+        ${ingTags(i, true)}
+        <button class="btn secondary" data-a="cStartNow" data-i="${i}" style="min-height:${Math.max(46, d.btn - 6)}px;font-size:15px">Portati avanti: inizia ora</button>
+      </div>`;
+    });
     if (M.up != null) { const i = M.up; body += `<div class="row" style="border:2px dashed #3b4a47;border-radius:10px;padding:8px 8px 8px 12px;background:#e6ebe7">${SVG.clock('#3b4a47', 22)}<span style="flex:1;display:flex;flex-direction:column;min-width:0">
       <span class="small" style="font-weight:700;color:#3b4a47">Tra <span id="c-up">${mm(M.st[i].dopo * 60 - M.run[i - 1].el)}</span>, mentre il passaggio ${i} va avanti</span><span style="font-weight:600;font-size:14px">${esc(M.st[i].titolo)}</span></span>
       <button class="chip" style="background:#3b4a47;color:#f6f0e4;border:0;min-height:44px;border-radius:8px" data-a="cStartNow" data-i="${i}">Inizia ora</button></div>`; }
   }
-  if (C.started && C.mode !== 'video') body += `<div style="display:flex;flex-direction:column;gap:6px"><span class="anton" style="font-size:18px">La ricetta</span>${M.st.map((s, i) => { const ru = M.run[i], k = ru.status === 'done' ? 'done' : ru.status === 'skipped' ? 'skip' : ru.status === 'running' ? 'run' : 'todo';
-    return `<div class="flow-row${i === M.focus ? ' cur' : ''}${k === 'done' || k === 'skip' ? ' past' : ''}"><span class="flow-dot ${k}">${k === 'done' ? '✓' : k === 'skip' ? '–' : i + 1}</span><span class="tt" style="flex:1;font-size:14px;font-weight:600">${esc(s.titolo)}</span><span class="small muted" style="font-weight:600;white-space:nowrap">${k === 'done' ? 'fatto' : k === 'skip' ? 'saltato' : k === 'run' ? 'in corso' : fmt(s.durata)}</span></div>`; }).join('')}</div>`;
-  return `<div class="wrap">${header('Modalità cucina', r.nome, '#/ricetta/' + encodeURIComponent(r.id), extra)}<main class="main" style="gap:14px">${body}</main><div class="oakbar"></div></div>`;
+  if (C.started && !M.finished && C.mode !== 'video') body += `<div style="display:flex;flex-direction:column;gap:6px"><span class="anton" style="font-size:18px">La ricetta</span>
+    <span class="small muted" style="margin-top:-4px">Tocca un passaggio per aprirlo e vedere cosa c'è da fare dopo.</span>${M.st.map((s, i) => { const ru = M.run[i], k = ru.status === 'done' ? 'done' : ru.status === 'skipped' ? 'skip' : ru.status === 'running' ? 'run' : 'todo';
+    const isOpen = M.open.includes(i), act = M.active.includes(i);
+    const a = k === 'done' || k === 'skip' ? '' : act ? `data-a="cFocus" data-i="${i}"` : `data-a="cPeek" data-i="${i}"`;
+    const info = k === 'done' ? 'fatto' : k === 'skip' ? 'saltato' : k === 'run' ? 'in corso' : isOpen ? 'aperto · chiudi' : fmt(s.durata) + ' · apri';
+    return `<button class="flow-row${i === M.focus || isOpen ? ' cur' : ''}${k === 'done' || k === 'skip' ? ' past' : ''}" ${a} ${a ? '' : 'disabled'} aria-pressed="${isOpen || i === M.focus}"><span class="flow-dot ${k}">${k === 'done' ? '✓' : k === 'skip' ? '–' : i + 1}</span><span class="tt" style="flex:1;font-size:14px;font-weight:600;text-align:left">${esc(s.titolo)}</span><span class="small muted" style="font-weight:600;white-space:nowrap">${info}</span></button>`; }).join('')}</div>`;
+  if (C.started && !M.finished) body += `<button class="btn" data-a="cEnd" style="min-height:44px;font-size:14px;background:transparent;color:#4f4a42;border:2px dashed #c9bfae">Termina la modalità cucina</button>`;
+  return `<div class="wrap">${header('Modalità cucina', r.nome + ' · per ' + C.ppl, '#/ricetta/' + encodeURIComponent(r.id), extra)}<main class="main" style="gap:14px">${body}</main><div class="oakbar"></div></div>`;
 }
 function setRun(i, patch) { Object.assign(C.run[i], patch); render(); }
 A.cFast = () => { C.fast = !C.fast; render(); };
+A.cEnd = () => { if (!confirm('Vuoi fermare tutti i timer e chiudere la modalità cucina?')) return; const id = C.r.id; stopCook(); C = null; location.hash = '#/ricetta/' + encodeURIComponent(id); };
 A.cMode = (d) => { C.mode = d.m; render(); };
 A.cBegin = () => {
   try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { C.audio = new AC(); C.audio.resume && C.audio.resume(); } } catch (e) {}
@@ -670,7 +781,8 @@ A.cSkip = () => { const i = curFocus(); setRun(i, { status: 'skipped' }); C.focu
 A.cMore = () => { const i = curFocus(); setRun(i, { extra: C.run[i].extra + 300, alerted: false, muted: false }); };
 A.cMute = () => { const i = curFocus(); setRun(i, { muted: true }); };
 A.cFocus = (d) => { const M = cookModel(); C.focus = Number(d.i); C.focusKey = M.key; render(); };
-A.cStartNow = (d) => { setRun(Number(d.i), { status: 'running', el: 0 }); C.focus = null; render(); };
+A.cStartNow = (d) => { const i = Number(d.i); C.open = C.open.filter((x) => x !== i); setRun(i, { status: 'running', el: 0 }); C.focus = null; render(); };
+A.cPeek = (d) => { const i = Number(d.i); C.open = C.open.includes(i) ? C.open.filter((x) => x !== i) : C.open.concat([i]).sort((a, b) => a - b); render(); };
 A.cSpeak = () => {
   try { const i = curFocus(); if (i == null || !window.speechSynthesis) return; const s = C.r.passaggi[i];
     const u = new SpeechSynthesisUtterance(s.titolo + '. ' + (s.descrizione || '')); u.lang = 'it-IT'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
@@ -684,12 +796,31 @@ function ring(i) {
     o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3); }); } catch (e) {}
   try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {}
 }
+/* barra fissa: la cucina continua mentre guardi altre pagine */
+function cookBar() {
+  if (MODE !== 'owner' || !C || !C.started || S.route === 'cucina' || S.route === 'login') return '';
+  const M = cookModel(); if (M.finished) return '';
+  const runIdx = M.run.map((_, i) => i).filter((i) => M.run[i].status === 'running');
+  const items = runIdx.length ? runIdx.slice(0, 3).map((i) => { const re = M.rem(i), o = re < 0;
+    return `<span class="cb-i${o ? ' over' : ''}"><b data-cb="${i}">${o ? '+' + mm(-re) : mm(re)}</b> <span class="ell">${esc(M.st[i].titolo)}</span></span>`; }).join('')
+    : `<span class="cb-i"><span class="ell">Prossimo: ${M.focus != null ? esc(M.st[M.focus].titolo) : '—'}</span></span>`;
+  const more = runIdx.length > 3 ? `<span class="small" style="color:#d4a96f">+${runIdx.length - 3} altri timer</span>` : '';
+  return `<div id="cookbar" class="cookbar" role="region" aria-label="Modalità cucina in corso"><div class="cb-in">
+    <div class="cb-l"><span class="cb-k">${SVG.pot('#d4a96f')} In cucina: ${esc(C.r.nome)}</span>${items}${more}</div>
+    <a class="btn primary" href="#/cucina/${encodeURIComponent(C.r.id)}" style="width:auto;min-height:48px;font-size:15px;box-shadow:none;border-color:#f6f0e4">Torna alla cucina</a></div></div>`;
+}
 function cookTick() {
-  if (!C || S.route !== 'cucina') return stopCook();
+  if (!C) return stopCook();
   const now = Date.now(), dt = (now - C.last) / 1000 * (C.fast ? 60 : 1); C.last = now;
   C.run.forEach((r, i) => { if (r.status !== 'running') return; r.el += dt; const lim = C.r.passaggi[i].durata * 60 + r.extra; if (r.el >= lim && !r.muted) ring(i); });
   if (!C.run.every(over)) C.clock += dt;
   const M = cookModel();
+  if (S.route !== 'cucina') {
+    const bar = document.getElementById('cookbar');
+    if (M.sig !== C.barSig || !bar) { C.barSig = M.sig; const h = cookBar(); if (bar) bar.outerHTML = h || ''; else if (h) $app.insertAdjacentHTML('beforeend', h); document.body.classList.toggle('has-cb', !!h); }
+    else M.run.forEach((r, i) => { const e = document.querySelector('[data-cb="' + i + '"]'); if (e) { const re = M.rem(i); e.textContent = re < 0 ? '+' + mm(-re) : mm(re); } });
+    return;
+  }
   if (M.sig !== C.sig) return render();
   // aggiornamento leggero: solo i numeri
   const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };

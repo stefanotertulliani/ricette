@@ -144,7 +144,9 @@ mark{background:var(--oak);color:var(--ink);border-radius:2px}
 .minis.two .mini .tm{font-size:20px;min-width:0}
 .mini.over .tm{color:var(--red)}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.flow-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;border-radius:8px;border:2px solid transparent}
+.flow-row{appearance:none;width:100%;background:transparent;cursor:pointer;color:inherit;font:inherit;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;border-radius:8px;border:2px solid transparent}
+.flow-row[disabled]{cursor:default}
+.flow-row:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
 .flow-row.cur{background:var(--card);border-color:var(--ink)}
 .flow-dot{width:28px;height:28px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 14px Anton,Impact,sans-serif;background:#ece4d3;color:var(--muted)}
 .flow-dot.done{background:var(--green);color:var(--ivory)}
@@ -170,3 +172,18 @@ mark{background:var(--oak);color:var(--ink);border-radius:2px}
 .page h3{margin:0;font:400 17pt Anton,Impact,sans-serif;text-transform:uppercase}
 .page p{margin:0}
 #measure{position:absolute;left:-9999px;top:0;visibility:hidden}
+
+/* barra "in cucina" sulle altre pagine */
+.cookbar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:0 10px calc(env(safe-area-inset-bottom) + 10px)}
+.cb-in{max-width:540px;margin:0 auto;background:#1c1b1a;color:#f6f0e4;border:2px solid #d4a96f;border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cb-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cb-k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#d4a96f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-k svg{width:16px;height:16px;flex:none}
+.cb-i{display:flex;gap:6px;font-size:13px;min-width:0}
+.cb-i b{font:400 16px Anton,Impact,sans-serif;letter-spacing:.5px}
+.cb-i.over b{color:#ff8a80}
+body.has-cb .wrap{padding-bottom:110px}
+
+/* icone ingredienti */
+.ing-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ece4d3}
+.page .ing-ic{background:#f4efe4}
